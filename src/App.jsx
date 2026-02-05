@@ -14,7 +14,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<DashboardLayout />}>
-          <Route index element={<Navigate to="/jewelry" replace />} />
+          <Route index element={<Navigate to="/ambot" replace />} />
           <Route path="jewelry" element={<Jewelry />} />
           <Route path="ambot" element={<Ambot />} />
           <Route path="cars" element={<Cars />} />
