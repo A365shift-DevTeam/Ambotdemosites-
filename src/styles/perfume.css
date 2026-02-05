@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Manrope:wght@200;300;400;500&display=swap');
+
+.perfume-page {
+    --bg-color: #050807;
+    --text-primary: #EAEAEA;
+    --text-secondary: #8A9A90;
+    --accent-emerald: #1A3C2F;
+    --accent-sage: #6B8E78;
+    --gold-accent: #D4AF37;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --font-display: 'Cinzel', serif;
+    --font-body: 'Manrope', sans-serif;
+
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+.perfume-page h1,
+.perfume-page h2,
+.perfume-page h3 {
+    font-family: var(--font-display);
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #fff 0%, #a5b5ab 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

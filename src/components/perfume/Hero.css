@@ -1,0 +1,145 @@
+.hero-container {
+    height: 400vh;
+    /* Determines the duration of the scroll animation */
+    width: 100%;
+    position: relative;
+    background-color: var(--bg-color);
+}
+
+.sticky-wrapper {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.atmosphere {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(30, 60, 45, 0.4) 0%, transparent 60%);
+    z-index: 2;
+    /* Above canvas, below text */
+    pointer-events: none;
+}
+
+.hero-text-block {
+    position: absolute;
+    text-align: left;
+    z-index: 20;
+    color: var(--text-primary);
+    pointer-events: none;
+
+    /* New Positioning: specific Top-Left placement */
+    left: 4rem;
+    /* Aligns with Navbar padding */
+    top: 22vh;
+    max-width: 500px;
+    /* Constrain width to avoid overlapping center subject */
+}
+
+.hero-text-block.center {
+    top: 42vh;
+    /* Moved up to cluster in top-left quadrant */
+    transform: none;
+    /* Remove centering transform */
+    /* Reuse left alignment axis */
+}
+
+.hero-text-block.bottom {
+    top: 62vh;
+    /* Positioned below center, but still upper-half focused visually */
+    bottom: auto;
+    /* Override bottom positioning */
+    /* Reuse left alignment axis */
+}
+
+.hero-text-block h1 {
+    font-size: 5rem;
+    /* Adjusted slightly for better wrapping on left */
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    /* Slightly tighter for cleaner block */
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #fff 0%, #a2bba9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-text-block h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--accent-sage);
+    font-weight: 400;
+}
+
+.hero-text-block p {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 90%;
+    /* Ensure text wraps nicely */
+}
+
+.discover-btn {
+    margin-top: 2.5rem;
+    padding: 1rem 2.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--accent-sage);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    backdrop-filter: blur(5px);
+}
+
+.discover-btn:hover {
+    background: var(--accent-sage);
+    color: var(--bg-color);
+    box-shadow: 0 0 30px rgba(107, 142, 120, 0.4);
+    transform: translateX(5px);
+    /* Subtle movement on hover */
+}
+
+@media (max-width: 768px) {
+    .hero-text-block {
+        left: 1.5rem;
+        max-width: 85%;
+        top: 20vh;
+    }
+
+    .hero-text-block.center {
+        top: 40vh;
+    }
+
+    .hero-text-block.bottom {
+        top: 60vh;
+    }
+
+    .hero-text-block h1 {
+        font-size: 3rem;
+    }
+}
