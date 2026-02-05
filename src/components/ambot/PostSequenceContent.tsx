@@ -1,207 +1,377 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Zap, Cloud, Cpu, Shield, Rocket, Headphones, Cog } from 'lucide-react';
-import { ambotData } from '../../data/product';
 import BotShowcase from './BotShowcase';
 import SmartFastSection from './SmartFastSection';
 
+// Glassmorphism card style - dark frosted glass effect
+const glassCardStyle = {
+    background: 'rgba(15, 15, 20, 0.75)',
+    backdropFilter: 'blur(20px) saturate(1.4)',
+    WebkitBackdropFilter: 'blur(20px) saturate(1.4)',
+    border: '1px solid rgba(255, 255, 255, 0.1)',
+    borderRadius: '24px',
+    boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05)',
+    overflow: 'hidden'
+};
+
+// Glass section wrapper style
+const glassSectionStyle = {
+    position: 'relative' as const,
+    zIndex: 30,
+    padding: '8rem 4rem',
+    background: 'transparent'
+};
+
 export default function PostSequenceContent() {
+    const images = {
+        neural: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80',
+        automation: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80',
+        intelligence: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80',
+        speed: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80'
+    };
+
     return (
-        <div className="relative z-10 bg-deep-tech-dark">
+        <div className="relative" style={{ backgroundColor: 'transparent' }}>
             {/* 1. Smart Fast Always With You (Tagline) */}
             <SmartFastSection />
 
-            {/* 2. Bot Showcase (ZigZag) */}
+            {/* 2. Bot Showcase (ZigZag) - Bot travels behind these */}
             <BotShowcase />
 
-            {/* 3. Technology / How it Works */}
-            <TechnologySection />
-
-            {/* 4. Use Cases & Performance */}
-            <UseCasesSection />
-            <PerformanceSection />
-        </div>
-    );
-}
-
-function TechnologySection() {
-    const features = [
-        { name: 'Neural Processing', value: '8B Parameters', icon: Cpu },
-        { name: 'Response Time', value: '<100ms', icon: Zap },
-        { name: 'Accuracy Rate', value: '99.9%', icon: Shield },
-        { name: 'Cloud Uptime', value: '99.99%', icon: Cloud },
-    ];
-
-    return (
-        <section className="py-32 px-6 md:px-16 lg:px-32">
-            <div className="max-w-[1400px] mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-100px' }}
-                    transition={{ duration: 0.8 }}
-                    className="text-center mb-20"
-                >
-                    <p className="text-ambot-green text-sm uppercase tracking-[0.3em] mb-4 font-medium">
-                        Technology
-                    </p>
-                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 font-display">
-                        How AMBOT Works
+            {/* 3. AI Capabilities Section - Glassmorphic Cards */}
+            <section style={glassSectionStyle}>
+                <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
+                    <h2 style={{
+                        fontFamily: "'Cinzel', serif",
+                        fontSize: '3rem',
+                        color: 'rgba(255,255,255,0.9)',
+                        textAlign: 'center',
+                        marginBottom: '4rem',
+                        fontWeight: 500,
+                        textShadow: '0 2px 20px rgba(0,0,0,0.5)'
+                    }}>
+                        AI Capabilities
                     </h2>
-                    <p className="text-white/50 text-lg max-w-2xl mx-auto">
-                        Advanced AI architecture powering next-generation automation
-                    </p>
-                </motion.div>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                    {features.map((feature, index) => (
-                        <motion.div
-                            key={feature.name}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6, delay: index * 0.1 }}
-                            className="relative group"
-                        >
-                            <div className="absolute inset-0 bg-gradient-to-br from-ambot-green/10 to-ambot-blue/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl" />
-                            <div className="relative p-8 rounded-2xl bg-white/[0.02] border border-white/5 backdrop-blur-sm hover:border-ambot-green/30 transition-all duration-300">
-                                <feature.icon className="w-8 h-8 text-ambot-green mb-4" strokeWidth={1.5} />
-                                <div className="text-3xl md:text-4xl font-bold text-white mb-2 font-display">
-                                    {feature.value}
-                                </div>
-                                <div className="text-white/40 text-sm uppercase tracking-wider">
-                                    {feature.name}
-                                </div>
-                            </div>
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-}
-
-function UseCasesSection() {
-    const useCases = [
-        {
-            title: 'Productivity',
-            description: 'Automate repetitive tasks and focus on what matters. Let AMBOT handle the busywork while you drive innovation.',
-            icon: Rocket,
-            gradient: 'from-ambot-green to-emerald-400',
-        },
-        {
-            title: 'Support',
-            description: '24/7 intelligent assistance for your team and customers. Instant responses, accurate solutions, always available.',
-            icon: Headphones,
-            gradient: 'from-ambot-blue to-cyan-400',
-        },
-        {
-            title: 'Automation',
-            description: 'End-to-end workflow automation with zero manual intervention. From trigger to completion, fully autonomous.',
-            icon: Cog,
-            gradient: 'from-purple-500 to-pink-400',
-        },
-    ];
-
-    return (
-        <section className="py-32 px-6 md:px-16 lg:px-32 bg-gradient-to-b from-deep-tech-dark to-[#050505]">
-            <div className="max-w-[1400px] mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-100px' }}
-                    transition={{ duration: 0.8 }}
-                    className="text-center mb-20"
-                >
-                    <p className="text-ambot-blue text-sm uppercase tracking-[0.3em] mb-4 font-medium">
-                        Use Cases
-                    </p>
-                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 font-display">
-                        Powered by Purpose
-                    </h2>
-                    <p className="text-white/50 text-lg max-w-2xl mx-auto">
-                        Discover how AMBOT transforms every aspect of your workflow
-                    </p>
-                </motion.div>
-
-                <div className="grid md:grid-cols-3 gap-8">
-                    {useCases.map((useCase, index) => (
-                        <motion.div
-                            key={useCase.title}
-                            initial={{ opacity: 0, y: 40 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.7, delay: index * 0.15 }}
-                            className="group relative"
-                        >
-                            <div className={`absolute -inset-1 rounded-3xl bg-gradient-to-br ${useCase.gradient} opacity-0 group-hover:opacity-20 transition-opacity duration-500 blur-2xl`} />
-                            <div className="relative h-full p-10 rounded-3xl bg-white/[0.02] border border-white/5 backdrop-blur-sm hover:border-white/10 transition-all duration-500">
-                                <div className={`inline-flex p-4 rounded-2xl bg-gradient-to-br ${useCase.gradient} mb-6 shadow-lg`}>
-                                    <useCase.icon className="w-8 h-8 text-white" strokeWidth={1.5} />
-                                </div>
-                                <h3 className="text-2xl font-bold text-white mb-4 font-display">
-                                    {useCase.title}
+                    <div style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
+                        gap: '2rem'
+                    }}>
+                        {/* Neural Processing - Glass Card */}
+                        <div style={glassCardStyle}>
+                            <div style={{
+                                height: '250px',
+                                backgroundImage: `url(${images.neural})`,
+                                backgroundSize: 'cover',
+                                backgroundPosition: 'center'
+                            }} />
+                            <div style={{ padding: '2rem' }}>
+                                <h3 style={{
+                                    fontFamily: "'Cinzel', serif",
+                                    fontSize: '1.5rem',
+                                    color: '#7ED957',
+                                    marginBottom: '1rem',
+                                    textShadow: '0 2px 10px rgba(126, 217, 87, 0.3)'
+                                }}>
+                                    Neural Processing
                                 </h3>
-                                <p className="text-white/50 leading-relaxed">
-                                    {useCase.description}
+                                <p style={{
+                                    fontFamily: "'Manrope', sans-serif",
+                                    fontSize: '1rem',
+                                    color: 'rgba(255,255,255,0.7)',
+                                    lineHeight: 1.8
+                                }}>
+                                    8 billion parameters powering intelligent decision-making.
+                                    Deep learning architecture that understands context and nuance.
                                 </p>
                             </div>
-                        </motion.div>
-                    ))}
+                        </div>
+
+                        {/* Automation Engine - Glass Card */}
+                        <div style={glassCardStyle}>
+                            <div style={{
+                                height: '250px',
+                                backgroundImage: `url(${images.automation})`,
+                                backgroundSize: 'cover',
+                                backgroundPosition: 'center'
+                            }} />
+                            <div style={{ padding: '2rem' }}>
+                                <h3 style={{
+                                    fontFamily: "'Cinzel', serif",
+                                    fontSize: '1.5rem',
+                                    color: '#7ED957',
+                                    marginBottom: '1rem',
+                                    textShadow: '0 2px 10px rgba(126, 217, 87, 0.3)'
+                                }}>
+                                    Automation Engine
+                                </h3>
+                                <p style={{
+                                    fontFamily: "'Manrope', sans-serif",
+                                    fontSize: '1rem',
+                                    color: 'rgba(255,255,255,0.7)',
+                                    lineHeight: 1.8
+                                }}>
+                                    End-to-end workflow automation with zero manual intervention.
+                                    From trigger to completion, fully autonomous operation.
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Adaptive Intelligence - Glass Card */}
+                        <div style={glassCardStyle}>
+                            <div style={{
+                                height: '250px',
+                                backgroundImage: `url(${images.intelligence})`,
+                                backgroundSize: 'cover',
+                                backgroundPosition: 'center'
+                            }} />
+                            <div style={{ padding: '2rem' }}>
+                                <h3 style={{
+                                    fontFamily: "'Cinzel', serif",
+                                    fontSize: '1.5rem',
+                                    color: '#7ED957',
+                                    marginBottom: '1rem',
+                                    textShadow: '0 2px 10px rgba(126, 217, 87, 0.3)'
+                                }}>
+                                    Adaptive Intelligence
+                                </h3>
+                                <p style={{
+                                    fontFamily: "'Manrope', sans-serif",
+                                    fontSize: '1rem',
+                                    color: 'rgba(255,255,255,0.7)',
+                                    lineHeight: 1.8
+                                }}>
+                                    Learns from every interaction and continuously improves.
+                                    Self-optimizing algorithms for peak performance.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </section>
-    );
-}
+            </section>
 
-function PerformanceSection() {
-    const metrics = [
-        { label: 'Speed', value: '10x', description: 'Faster than manual processes' },
-        { label: 'Reliability', value: '99.99%', description: 'Enterprise-grade uptime' },
-        { label: 'Intelligence', value: 'Adaptive', description: 'Learns from every interaction' },
-    ];
-
-    return (
-        <section className="py-32 px-6 md:px-16 lg:px-32 bg-[#050505]">
-            <div className="max-w-[1200px] mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-100px' }}
-                    transition={{ duration: 0.8 }}
-                    className="text-center mb-20"
-                >
-                    <p className="text-ambot-green text-sm uppercase tracking-[0.3em] mb-4 font-medium">
-                        Performance
-                    </p>
-                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 font-display">
-                        Unmatched Power
+            {/* 4. Performance Metrics - Glassmorphic Panel */}
+            <section style={glassSectionStyle}>
+                <div style={{
+                    maxWidth: '1000px',
+                    margin: '0 auto',
+                    textAlign: 'center',
+                    ...glassCardStyle,
+                    padding: '4rem',
+                    borderRadius: '32px'
+                }}>
+                    <h2 style={{
+                        fontFamily: "'Cinzel', serif",
+                        fontSize: '2.5rem',
+                        color: 'rgba(255,255,255,0.9)',
+                        marginBottom: '2rem',
+                        fontWeight: 400
+                    }}>
+                        Performance Metrics
                     </h2>
-                </motion.div>
+                    <p style={{
+                        fontFamily: "'Manrope', sans-serif",
+                        fontSize: '1.2rem',
+                        color: 'rgba(255,255,255,0.6)',
+                        lineHeight: 1.8,
+                        marginBottom: '4rem'
+                    }}>
+                        Enterprise-grade reliability meets lightning-fast performance.
+                    </p>
 
-                <div className="grid md:grid-cols-3 gap-12">
-                    {metrics.map((metric, index) => (
-                        <motion.div
-                            key={metric.label}
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6, delay: index * 0.1 }}
-                            className="text-center"
-                        >
-                            <div className="text-6xl md:text-7xl font-bold bg-gradient-to-r from-ambot-green to-ambot-blue bg-clip-text text-transparent mb-4 font-display">
-                                {metric.value}
+                    <div style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(4, 1fr)',
+                        gap: '2rem'
+                    }}>
+                        {[
+                            { value: '8B', unit: 'PARAMS', label: 'Parameters' },
+                            { value: '<100', unit: 'MS', label: 'Response Time' },
+                            { value: '99.9', unit: '%', label: 'Accuracy' },
+                            { value: '99.99', unit: '%', label: 'Uptime' }
+                        ].map(spec => (
+                            <div key={spec.label} style={{
+                                textAlign: 'center',
+                                padding: '1.5rem',
+                                background: 'rgba(126, 217, 87, 0.05)',
+                                border: '1px solid rgba(126, 217, 87, 0.2)',
+                                borderRadius: '16px'
+                            }}>
+                                <div style={{
+                                    fontFamily: "'Cinzel', serif",
+                                    fontSize: '2.5rem',
+                                    color: '#7ED957',
+                                    fontWeight: 600,
+                                    lineHeight: 1,
+                                    textShadow: '0 0 30px rgba(126, 217, 87, 0.4)'
+                                }}>
+                                    {spec.value}
+                                </div>
+                                <div style={{
+                                    fontFamily: "'Manrope', sans-serif",
+                                    fontSize: '0.75rem',
+                                    color: 'rgba(255,255,255,0.5)',
+                                    letterSpacing: '0.1em',
+                                    marginTop: '0.5rem'
+                                }}>
+                                    {spec.unit}
+                                </div>
+                                <div style={{
+                                    fontFamily: "'Manrope', sans-serif",
+                                    fontSize: '0.85rem',
+                                    color: 'rgba(255,255,255,0.7)',
+                                    marginTop: '0.75rem',
+                                    textTransform: 'uppercase',
+                                    letterSpacing: '0.1em'
+                                }}>
+                                    {spec.label}
+                                </div>
                             </div>
-                            <div className="text-white text-xl font-semibold mb-2">
-                                {metric.label}
-                            </div>
-                            <div className="text-white/40 text-sm">
-                                {metric.description}
-                            </div>
-                        </motion.div>
-                    ))}
+                        ))}
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+
+            {/* 5. Gallery Section - Glassmorphic Frame */}
+            <section style={glassSectionStyle}>
+                <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
+                    <h2 style={{
+                        fontFamily: "'Cinzel', serif",
+                        fontSize: '2.5rem',
+                        color: 'rgba(255,255,255,0.9)',
+                        textAlign: 'center',
+                        marginBottom: '4rem',
+                        fontWeight: 400,
+                        textShadow: '0 2px 20px rgba(0,0,0,0.5)'
+                    }}>
+                        AI in Action
+                    </h2>
+                    <div style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(4, 1fr)',
+                        gridTemplateRows: 'repeat(2, 250px)',
+                        gap: '1rem',
+                        ...glassCardStyle,
+                        padding: '1.5rem',
+                        borderRadius: '32px'
+                    }}>
+                        <div style={{
+                            gridColumn: 'span 2',
+                            gridRow: 'span 2',
+                            backgroundImage: 'url(https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80)',
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                            borderRadius: '16px'
+                        }} />
+                        <div style={{
+                            backgroundImage: 'url(https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&q=80)',
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                            borderRadius: '16px'
+                        }} />
+                        <div style={{
+                            backgroundImage: 'url(https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=400&q=80)',
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                            borderRadius: '16px'
+                        }} />
+                        <div style={{
+                            backgroundImage: 'url(https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&q=80)',
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                            borderRadius: '16px'
+                        }} />
+                        <div style={{
+                            backgroundImage: 'url(https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=80)',
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                            borderRadius: '16px'
+                        }} />
+                    </div>
+                </div>
+            </section>
+
+            {/* 6. Final CTA Section - Bot rises as hero here */}
+            <section style={{
+                position: 'relative',
+                zIndex: 20, // Lower z to allow bot hero moment
+                padding: '12rem 4rem',
+                textAlign: 'center',
+                background: 'transparent'
+            }}>
+                <h2 style={{
+                    fontFamily: "'Cinzel', serif",
+                    fontSize: '3.5rem',
+                    color: 'rgba(255,255,255,0.9)',
+                    marginBottom: '1.5rem',
+                    fontWeight: 500,
+                    textShadow: '0 4px 30px rgba(0,0,0,0.5)'
+                }}>
+                    Ready to Automate?
+                </h2>
+                <p style={{
+                    fontFamily: "'Manrope', sans-serif",
+                    fontSize: '1.2rem',
+                    color: 'rgba(255,255,255,0.6)',
+                    marginBottom: '3rem'
+                }}>
+                    Transform your workflow with AMBOT AI today.
+                </p>
+                <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                    <button style={{
+                        padding: '1.2rem 3rem',
+                        background: 'linear-gradient(135deg, #7ED957 0%, #5BC236 100%)',
+                        color: '#050505',
+                        border: 'none',
+                        borderRadius: '12px',
+                        fontFamily: "'Manrope', sans-serif",
+                        fontSize: '0.9rem',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.15em',
+                        cursor: 'pointer',
+                        transition: 'all 0.3s',
+                        boxShadow: '0 10px 40px rgba(126, 217, 87, 0.3)'
+                    }}>
+                        Get Started
+                    </button>
+                    <button style={{
+                        padding: '1.2rem 3rem',
+                        background: 'rgba(255,255,255,0.05)',
+                        backdropFilter: 'blur(10px)',
+                        color: 'rgba(255,255,255,0.9)',
+                        border: '1px solid rgba(126, 217, 87, 0.3)',
+                        borderRadius: '12px',
+                        fontFamily: "'Manrope', sans-serif",
+                        fontSize: '0.9rem',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.15em',
+                        cursor: 'pointer',
+                        transition: 'all 0.3s'
+                    }}>
+                        Learn More
+                    </button>
+                </div>
+            </section>
+
+            {/* 7. Footer */}
+            <footer style={{
+                position: 'relative',
+                zIndex: 30,
+                padding: '3rem 4rem',
+                borderTop: '1px solid rgba(255,255,255,0.1)',
+                textAlign: 'center',
+                background: 'rgba(5, 5, 5, 0.8)',
+                backdropFilter: 'blur(10px)'
+            }}>
+                <p style={{
+                    fontFamily: "'Manrope', sans-serif",
+                    fontSize: '0.8rem',
+                    color: 'rgba(255,255,255,0.4)',
+                    letterSpacing: '0.1em'
+                }}>
+                    &copy; {new Date().getFullYear()} AMBOT AI. Intelligent Automation for the Future.
+                </p>
+            </footer>
+        </div>
     );
 }
