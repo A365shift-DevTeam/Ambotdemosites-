@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 // import Navbar from '../components/ambot/Navbar'; // Assuming NavBar is not needed if we have sidebar, or we rename it
 import ImageSequence from '../components/ambot/ImageSequence';
+import BotShowcase from '../components/ambot/BotShowcase';
 import Lenis from 'lenis';
 
 const Ambot = () => {
@@ -26,6 +27,7 @@ const Ambot = () => {
             {/* The main scrollytelling component */}
             <div className="pt-20"> {/* Add padding for content since sidebar is fixed */}
                 <ImageSequence />
+                <BotShowcase />
             </div>
 
             <footer className="relative z-10 py-24 px-6 border-t border-white/5 bg-[#050505] text-center">
