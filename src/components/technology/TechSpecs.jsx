@@ -32,7 +32,7 @@ const TechSpecs = () => {
             <section className="relative py-40 px-6 md:px-20 max-w-[1600px] mx-auto">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-end">
                     <FadeIn>
-                        <h2 className="text-6xl md:text-8xl font-medium tracking-tighter leading-[0.9]">
+                        <h2 className="text-6xl md:text-8xl font-medium tracking-tighter leading-[0.9]" style={{ fontFamily: "'Cinzel', serif" }}>
                             Beyond <br />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/40">
                                 silicon.
@@ -40,7 +40,7 @@ const TechSpecs = () => {
                         </h2>
                     </FadeIn>
                     <FadeIn delay={0.2}>
-                        <p className="text-xl md:text-2xl text-gray-400 font-light leading-relaxed max-w-xl">
+                        <p className="text-xl md:text-2xl text-gray-400 font-light leading-relaxed max-w-xl" style={{ fontFamily: "'Manrope', sans-serif" }}>
                             The T-1000 isn’t just a processor. It’s a dedicated neural engine architected to predict your workflow.
                             <br /><br />
                             <span className="text-white">Zero latency. Infinite scale.</span>
@@ -58,8 +58,8 @@ const TechSpecs = () => {
                         <div className="p-10 h-full flex flex-col justify-between relative z-10">
                             <Cpu className="w-12 h-12 text-cyan-400 mb-4" />
                             <div>
-                                <h3 className="text-3xl font-semibold mb-2">5nm Neural Architecture</h3>
-                                <p className="text-gray-400 max-w-md">The highest transistor density in a commercial desktop unit, allowing for 40% greater thermal efficiency under peak load.</p>
+                                <h3 className="text-3xl font-semibold mb-2" style={{ fontFamily: "'Cinzel', serif" }}>5nm Neural Architecture</h3>
+                                <p className="text-gray-400 max-w-md" style={{ fontFamily: "'Manrope', sans-serif" }}>The highest transistor density in a commercial desktop unit, allowing for 40% greater thermal efficiency under peak load.</p>
                             </div>
                         </div>
                     </FadeIn>
@@ -70,8 +70,8 @@ const TechSpecs = () => {
                         <div className="p-10 h-full flex flex-col justify-between relative z-10">
                             <Zap className="w-12 h-12 text-purple-400 mb-4" />
                             <div>
-                                <h3 className="text-3xl font-semibold mb-2">128 Cores</h3>
-                                <p className="text-gray-400">Hyper-threaded simultaneous multi-processing.</p>
+                                <h3 className="text-3xl font-semibold mb-2" style={{ fontFamily: "'Cinzel', serif" }}>128 Cores</h3>
+                                <p className="text-gray-400" style={{ fontFamily: "'Manrope', sans-serif" }}>Hyper-threaded simultaneous multi-processing.</p>
                             </div>
                         </div>
                     </FadeIn>
@@ -86,8 +86,8 @@ const TechSpecs = () => {
                             <div className="absolute inset-0 bg-white/[0.02] scale-0 group-hover:scale-100 transition-transform duration-500 rounded-3xl origin-bottom-right" />
                             <item.icon className={`w-8 h-8 ${item.color} relative z-10`} />
                             <div className="relative z-10">
-                                <h3 className="text-xl font-semibold mb-1">{item.title}</h3>
-                                <p className="text-sm text-gray-500">{item.desc}</p>
+                                <h3 className="text-xl font-semibold mb-1" style={{ fontFamily: "'Cinzel', serif" }}>{item.title}</h3>
+                                <p className="text-sm text-gray-500" style={{ fontFamily: "'Manrope', sans-serif" }}>{item.desc}</p>
                             </div>
                         </FadeIn>
                     ))}
@@ -98,7 +98,7 @@ const TechSpecs = () => {
             <section className="py-40 px-6 md:px-20 border-t border-white/5 bg-[#030303]">
                 <div className="max-w-[1200px] mx-auto">
                     <FadeIn>
-                        <h3 className="text-sm font-mono text-cyan-500 mb-12 uppercase tracking-[0.2em]">Technical Datasheet</h3>
+                        <h3 className="text-sm text-cyan-500 mb-12 uppercase tracking-[0.2em]" style={{ fontFamily: "'Cinzel', serif" }}>Technical Datasheet</h3>
                     </FadeIn>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-20 gap-y-0">
@@ -113,8 +113,8 @@ const TechSpecs = () => {
                             { label: "Thermal Ceiling", value: "105°C (Safe)" },
                         ].map((spec, i) => (
                             <FadeIn key={i} delay={i * 0.05} className="group flex justify-between items-baseline py-6 border-b border-white/5 hover:border-white/20 transition-colors">
-                                <span className="text-gray-500 font-medium group-hover:text-white transition-colors duration-300">{spec.label}</span>
-                                <span className="text-xl font-light tracking-wide font-mono">{spec.value}</span>
+                                <span className="text-gray-500 font-medium group-hover:text-white transition-colors duration-300" style={{ fontFamily: "'Manrope', sans-serif" }}>{spec.label}</span>
+                                <span className="text-xl font-light tracking-wide" style={{ fontFamily: "'Manrope', sans-serif" }}>{spec.value}</span>
                             </FadeIn>
                         ))}
                     </div>
@@ -131,7 +131,7 @@ const TechSpecs = () => {
 
                 <div className="relative z-20 text-center max-w-4xl px-6">
                     <FadeIn>
-                        <h2 className="text-5xl md:text-7xl font-semibold mb-8 tracking-tighter">
+                        <h2 className="text-5xl md:text-7xl font-semibold mb-8 tracking-tighter" style={{ fontFamily: "'Cinzel', serif" }}>
                             The future is <br /> waiting.
                         </h2>
                     </FadeIn>

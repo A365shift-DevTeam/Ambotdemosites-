@@ -39,10 +39,10 @@ const Section = ({ progress, start, end, title, subtitle, position = 'center' })
             className={`absolute top-0 left-0 w-full h-full flex flex-col pointer-events-none z-10 px-4 md:px-0 ${wrapperClass}`}
         >
             <div className="max-w-xl backdrop-blur-sm bg-black/20 p-6 rounded-lg border-l-2 border-[#00f0ff] pl-6 md:p-8">
-                <h2 className="text-3xl md:text-5xl font-bold text-white mb-2 tracking-tighter shadow-black drop-shadow-lg" style={{ fontFamily: 'Manrope, sans-serif' }}>
+                <h2 className="text-3xl md:text-5xl font-bold text-white mb-2 tracking-tighter shadow-black drop-shadow-lg" style={{ fontFamily: "'Cinzel', serif" }}>
                     {title}
                 </h2>
-                <p className="text-lg md:text-xl text-gray-200 font-medium leading-relaxed drop-shadow-md">
+                <p className="text-lg md:text-xl text-gray-200 font-medium leading-relaxed drop-shadow-md" style={{ fontFamily: "'Manrope', sans-serif" }}>
                     {subtitle}
                 </p>
             </div>
