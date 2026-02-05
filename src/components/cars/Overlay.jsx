@@ -94,22 +94,8 @@ const Overlay = () => {
                 desc="A dual-cowl dashboard designed for immersion. Teak-wood accents, deep-dish sport steering wheel, and high-back bucket seats. Every dial and switch is positioned for the driver's command."
             />
 
-            {/* 85-100% REASSEMBLY */}
-            <div className="h-[20vh]"></div>
-            <div className="h-screen w-full flex items-center justify-center text-center section-content">
-                <div>
-                    <h1 className="text-6xl font-display font-bold mb-4">The Legend Returns.</h1>
-                    <p className="text-xl text-white/60 mb-8">Experience the 1969 Mustang.</p>
-                    <div className="flex justify-center gap-4">
-                        <button className="px-8 py-3 bg-white text-black font-bold uppercase tracking-widest hover:bg-gray-200 transition-colors">
-                            Build Yours
-                        </button>
-                        <button className="px-8 py-3 border border-white/20 text-white font-bold uppercase tracking-widest hover:bg-white/10 transition-colors">
-                            View Specs
-                        </button>
-                    </div>
-                </div>
-            </div>
+            {/* End of overlay scroll sections - CTA is now in Cars.jsx */}
+            <div className="h-[50vh]"></div>
 
         </div>
     );
