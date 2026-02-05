@@ -9,46 +9,52 @@ interface TravelingBotProps {
 export default function TravelingBot({ sequenceComplete }: TravelingBotProps) {
     const { scrollYProgress } = useScroll();
 
-    // Visibility: hidden during canvas phase (0-50%), fades in after
+    // Visibility: Hidden during canvas phase (0-50%), visible during bots, strictly hidden for Technology
+    // Extended visibility to 0.99 to match Bot 8 position
     const opacity = useTransform(
         scrollYProgress,
-        [0.48, 0.52, 0.95, 1],
-        [0, 1, 1, 1]
+        [0, 0.45, 0.5, 0.98, 1.0],
+        [0, 0, 1, 1, 0]
     );
 
-    // Rotation: subtle weighted movement
-    // 0.5-0.6: 0deg (entering)
-    // 0.6-0.8: rotate slightly left (-10deg)
-    // 0.8-0.95: rotate slightly right (+10deg)
-    // 0.95-1: return to 0deg (final landing)
-    const rotate = useTransform(
-        scrollYProgress,
-        [0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1],
-        [0, -5, -10, 5, 10, 5, 0]
-    );
-
-    // Horizontal translation: floating zig-zag
-    // 0.6-0.8: translate 20% left
-    // 0.8-0.95: translate to the right
-    // 0.95-1: center (0%)
+    // Responsive ZigZag Steps
+    // Corrected Flow: Starts directly at First Bot (Left) instead of flying in.
+    // Evenly distributed 8 steps from 0.50 to 0.99 to fix alignment for Bots 6, 7, 8.
     const x = useTransform(
         scrollYProgress,
-        [0.5, 0.6, 0.7, 0.8, 0.85, 0.95, 1],
-        ['0%', '-10%', '-20%', '5%', '15%', '5%', '0%']
+        // Steps correspond to Bot 1 (0.50) through Bot 8 (0.99)
+        [0.50, 0.57, 0.64, 0.71, 0.78, 0.85, 0.92, 0.99],
+        [
+            'calc(-1 * min(25vw, 360px))', // Bot 1 (Left) - START HERE
+            'calc(1 * min(25vw, 360px))',  // Bot 2 (Right)
+            'calc(-1 * min(25vw, 360px))', // Bot 3 (Left)
+            'calc(1 * min(25vw, 360px))',  // Bot 4 (Right)
+            'calc(-1 * min(25vw, 360px))', // Bot 5 (Left)
+            'calc(1 * min(25vw, 360px))',  // Bot 6 (Right)
+            'calc(-1 * min(25vw, 360px))', // Bot 7 (Left)
+            'calc(1 * min(25vw, 360px))'   // Bot 8 (Right)
+        ]
     );
 
-    // Vertical position: slight floating effect
+    // Rotation: Syncs with X movement
+    const rotate = useTransform(
+        scrollYProgress,
+        [0.50, 0.57, 0.64, 0.71, 0.78, 0.85, 0.92, 0.99],
+        [-10, 10, -10, 10, -10, 10, -10, 10]
+    );
+
+    // Vertical Position
     const y = useTransform(
         scrollYProgress,
-        [0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1],
-        ['0%', '-5%', '0%', '5%', '-3%', '0%', '0%']
+        [0.5, 0.7, 0.9],
+        ['0%', '-5%', '0%']
     );
 
-    // Scale: grows slightly at the end for hero moment
+    // Scale
     const scale = useTransform(
         scrollYProgress,
-        [0.5, 0.6, 0.95, 1],
-        [0.9, 1, 1, 1.1]
+        [0.5, 0.9],
+        [1, 1]
     );
 
     return (
@@ -69,7 +75,6 @@ export default function TravelingBot({ sequenceComplete }: TravelingBotProps) {
             <div
                 className="relative flex items-center justify-center"
                 style={{
-                    maxHeight: '55vh',
                     width: 'auto',
                 }}
             >
@@ -78,7 +83,7 @@ export default function TravelingBot({ sequenceComplete }: TravelingBotProps) {
                     className="absolute inset-0 blur-3xl opacity-30"
                     style={{
                         background: 'radial-gradient(circle, #7ED957 0%, #2EC5FF 50%, transparent 70%)',
-                        transform: 'scale(1.5)',
+                        transform: 'scale(1.2)',
                     }}
                 />
 
@@ -88,8 +93,8 @@ export default function TravelingBot({ sequenceComplete }: TravelingBotProps) {
                     alt="AMBOT AI"
                     className="relative z-10 drop-shadow-2xl"
                     style={{
-                        maxHeight: '55vh',
-                        width: 'auto',
+                        width: '280px', // Exact match
+                        height: 'auto',
                         objectFit: 'contain',
                         filter: 'drop-shadow(0 0 30px rgba(126, 217, 87, 0.3))',
                     }}

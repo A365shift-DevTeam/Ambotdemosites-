@@ -2,17 +2,23 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Zap, Cloud, Cpu, Shield, Rocket, Headphones, Cog } from 'lucide-react';
 import { ambotData } from '../../data/product';
+import BotShowcase from './BotShowcase';
+import SmartFastSection from './SmartFastSection';
 
 export default function PostSequenceContent() {
     return (
         <div className="relative z-10 bg-deep-tech-dark">
-            {/* Technology Section */}
+            {/* 1. Smart Fast Always With You (Tagline) */}
+            <SmartFastSection />
+
+            {/* 2. Bot Showcase (ZigZag) */}
+            <BotShowcase />
+
+            {/* 3. Technology / How it Works */}
             <TechnologySection />
 
-            {/* Use Cases Section */}
+            {/* 4. Use Cases & Performance */}
             <UseCasesSection />
-
-            {/* Performance Section */}
             <PerformanceSection />
         </div>
     );
