@@ -1,13 +1,26 @@
-import React, { useEffect } from 'react';
-// import Navbar from '../components/ambot/Navbar';
-import PremiumNavbar from '../components/PremiumNavbar';
-import ImageSequence from '../components/ambot/ImageSequence';
-import BotShowcase from '../components/ambot/BotShowcase';
+import React, { useState, useEffect } from 'react';
 import Lenis from 'lenis';
+import AmbotNavbar from '../components/ambot/AmbotNavbar';
+import HeroCanvas from '../components/ambot/HeroCanvas';
+import TravelingBot from '../components/ambot/TravelingBot';
+import PostSequenceContent from '../components/ambot/PostSequenceContent';
+import FooterCTA from '../components/ambot/FooterCTA';
 
 const Ambot = () => {
+    const [sequenceComplete, setSequenceComplete] = useState(false);
+
     useEffect(() => {
-        const lenis = new Lenis();
+        // Initialize smooth scrolling with Lenis
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+        });
 
         function raf(time) {
             lenis.raf(time);
@@ -22,27 +35,30 @@ const Ambot = () => {
     }, []);
 
     return (
-        <div className="relative min-h-screen bg-[#050505] selection:bg-[--sony-cyan] selection:text-black text-white selection:bg-opacity-30">
-            <PremiumNavbar
+        <div
+            className="relative min-h-screen text-white selection:bg-ambot-green/30 selection:text-white"
+            style={{
+                background: 'linear-gradient(180deg, #0B1220 0%, #050505 50%, #050505 100%)',
+            }}
+        >
+            {/* Fixed Navigation */}
+            <AmbotNavbar
                 logo="AMBOT AI"
-                links={['Overview', 'Modules', 'Technology']}
-                ctaText="Get Started"
+                links={['Overview', 'Technology', 'Features']}
+                ctaText="GET AMBOT"
             />
 
-            {/* The main scrollytelling component */}
-            <div className="pt-20">
-                <ImageSequence />
-                <BotShowcase />
-            </div>
+            {/* Phase 1: Canvas Image Sequence with Text Overlays */}
+            <HeroCanvas onSequenceComplete={setSequenceComplete} />
 
-            <footer className="relative z-10 py-24 px-6 border-t border-white/5 bg-[#050505] text-center">
-                <h3 className="text-2xl font-bold text-white mb-4 font-[Cinzel]">Ambot AI</h3>
-                <p className="text-white/30 text-sm max-w-md mx-auto font-sans">
-                    Experience the next generation of automation.
-                    <br />
-                    Designed for efficiency.
-                </p>
-            </footer>
+            {/* Phase 2: Traveling AMBOT - Fixed position, appears after canvas phase */}
+            <TravelingBot sequenceComplete={sequenceComplete} />
+
+            {/* Phase 3: Post-Sequence Content Sections */}
+            <PostSequenceContent />
+
+            {/* Phase 4: Final CTA with AMBOT Landing */}
+            <FooterCTA />
         </div>
     );
 };
