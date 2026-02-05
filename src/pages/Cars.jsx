@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import Lenis from 'lenis';
-import NavBar from '../components/cars/NavBar';
+import PremiumNavbar from '../components/PremiumNavbar';
 import Overlay from '../components/cars/Overlay';
 import Scene3D from '../components/cars/Scene3D';
-import '../styles/jewelry-premium.css'; // Reuse premium font styles
+import '../styles/jewelry-premium.css';
 
 const Cars = () => {
     useEffect(() => {
@@ -31,10 +31,11 @@ const Cars = () => {
 
     return (
         <div className="min-h-screen text-white font-sans selection:bg-mustang-blue-heritage selection:text-white bg-black jewelry-page">
-            {/* Added jewelry-page class to inherit premium fonts */}
-            <div className="relative z-10">
-                <NavBar />
-            </div>
+            <PremiumNavbar
+                logo="1969 MUSTANG"
+                links={['Overview', 'Engineering', 'Performance']}
+                ctaText="Configure Now"
+            />
 
             <Scene3D />
             <Overlay />

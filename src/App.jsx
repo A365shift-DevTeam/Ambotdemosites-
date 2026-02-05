@@ -6,6 +6,7 @@ import Ambot from './pages/Ambot';
 import Cars from './pages/Cars';
 import Perfume from './pages/Perfume';
 import Technology from './pages/Technology';
+import Furniture from './pages/Furniture';
 import './styles/index.css';
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
           <Route path="cars" element={<Cars />} />
           <Route path="perfume" element={<Perfume />} />
           <Route path="technology" element={<Technology />} />
+          <Route path="furniture" element={<Furniture />} />
         </Route>
       </Routes>
     </BrowserRouter>

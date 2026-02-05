@@ -1,0 +1,50 @@
+/* Furniture Page - Premium Typography (Matching Perfume) */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Manrope:wght@200;300;400;500&display=swap');
+
+.furniture-page {
+    /* Core Palette */
+    --bg-color: #050505;
+    --bg-secondary: #0A0A0C;
+    --text-primary: rgba(255, 255, 255, 0.9);
+    --text-secondary: rgba(255, 255, 255, 0.6);
+    --accent-blue: #1E4FFF;
+    --accent-cyan: #5EDBFF;
+
+    /* Typography */
+    --font-display: 'Cinzel', serif;
+    --font-body: 'Manrope', sans-serif;
+
+    /* Glassmorphism */
+    --glass-bg: rgba(5, 5, 5, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.05);
+
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+}
+
+.furniture-page h1,
+.furniture-page h2,
+.furniture-page h3,
+.furniture-page h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+.furniture-page p,
+.furniture-page button,
+.furniture-page a,
+.furniture-page span {
+    font-family: var(--font-body);
+    letter-spacing: 0.02em;
+}
+
+/* Navbar specific */
+.furniture-page nav {
+    font-family: var(--font-body);
+}
+
+.furniture-page nav .logo {
+    font-family: var(--font-display);
+}
