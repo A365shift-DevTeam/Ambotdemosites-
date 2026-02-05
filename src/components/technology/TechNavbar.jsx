@@ -85,7 +85,7 @@ const TechNavbar = () => {
                     letterSpacing: '0.1em',
                     fontSize: '0.8rem',
                     borderRadius: '0px', // Perfume button is square/sharp usually or default default radius
-                    border: '1px solid #EAEAEA',
+
                     cursor: 'pointer',
                     transition: 'all 0.3s'
                 }}
