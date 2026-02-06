@@ -1,11 +1,28 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState, useLayoutEffect } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import Lenis from 'lenis';
 import PremiumNavbar from '../components/PremiumNavbar';
-import Overlay from '../components/cars/Overlay';
-import Scene3D from '../components/cars/Scene3D';
+import FerrariExperience from '../components/cars/FerrariExperience';
 import '../styles/jewelry-premium.css';
 
+// Ferrari SF90 Stradale - 207 HD frames (1920x1080)
+const FRAME_COUNT = 207;
+const currentFrame = (index) =>
+    `/cars/sequence/ezgif-frame-${index.toString().padStart(3, '0')}.webp`;
+
 const Cars = () => {
+    const containerRef = useRef(null);
+    const canvasRef = useRef(null);
+    const imagesRef = useRef([]);
+    const [imagesLoaded, setImagesLoaded] = useState(0);
+
+    // Framer Motion scroll progress
+    const { scrollYProgress } = useScroll({
+        target: containerRef,
+        offset: ["start start", "end end"]
+    });
+
+    // Smooth scroll with Lenis
     useEffect(() => {
         const lenis = new Lenis({
             duration: 1.2,
@@ -29,53 +46,212 @@ const Cars = () => {
         };
     }, []);
 
-    // Car images from Unsplash
+    // Preload images
+    useEffect(() => {
+        if (imagesRef.current.length === FRAME_COUNT) {
+            setImagesLoaded(FRAME_COUNT);
+            return;
+        }
+
+        imagesRef.current = [];
+
+        for (let i = 1; i <= FRAME_COUNT; i++) {
+            const img = new Image();
+            img.src = currentFrame(i);
+            img.onload = () => {
+                setImagesLoaded(count => count + 1);
+            };
+            img.onerror = () => {
+                setImagesLoaded(count => count + 1);
+            };
+            imagesRef.current.push(img);
+        }
+    }, []);
+
+    // Canvas rendering based on scroll
+    useLayoutEffect(() => {
+        if (!canvasRef.current || imagesLoaded < FRAME_COUNT) return;
+
+        const canvas = canvasRef.current;
+        const context = canvas.getContext('2d');
+
+        const renderFrame = (progress) => {
+            const frameIndex = Math.min(
+                FRAME_COUNT - 1,
+                Math.max(0, Math.round(progress * (FRAME_COUNT - 1)))
+            );
+            const img = imagesRef.current[frameIndex];
+
+            if (img && img.complete && img.naturalWidth > 0) {
+                const dpr = window.devicePixelRatio || 1;
+                const canvasWidth = canvas.width / dpr;
+                const canvasHeight = canvas.height / dpr;
+
+                // Use cover mode for maximum sharpness - fills the screen
+                const hRatio = canvasWidth / img.width;
+                const vRatio = canvasHeight / img.height;
+                const ratio = Math.max(hRatio, vRatio); // Changed to Math.max for cover
+
+                const centerX = (canvasWidth - img.width * ratio) / 2;
+                const centerY = (canvasHeight - img.height * ratio) / 2;
+
+                context.clearRect(0, 0, canvasWidth, canvasHeight);
+
+                // Disable smoothing for crisp/sharp edges
+                context.imageSmoothingEnabled = false;
+
+                context.drawImage(
+                    img,
+                    0, 0, img.width, img.height,
+                    centerX, centerY, img.width * ratio, img.height * ratio
+                );
+            }
+        };
+
+        const updateDimensions = () => {
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = window.innerWidth * dpr;
+            canvas.height = window.innerHeight * dpr;
+            canvas.style.width = `${window.innerWidth}px`;
+            canvas.style.height = `${window.innerHeight}px`;
+            context.setTransform(dpr, 0, 0, dpr, 0, 0);
+            renderFrame(scrollYProgress.get());
+        };
+
+        updateDimensions();
+        window.addEventListener('resize', updateDimensions);
+
+        // Subscribe to scroll progress changes
+        const unsubscribe = scrollYProgress.on('change', renderFrame);
+
+        return () => {
+            window.removeEventListener('resize', updateDimensions);
+            unsubscribe();
+        };
+    }, [imagesLoaded, scrollYProgress]);
+
+    // Ferrari images for post-sequence content
     const images = {
-        engine: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80',
+        engine: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80',
         interior: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80',
         performance: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80',
-        heritage: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80'
     };
 
     return (
-        <div className="min-h-screen text-white font-sans selection:bg-mustang-blue-heritage selection:text-white bg-black jewelry-page">
+        <div className="text-white font-sans selection:bg-[#FFD700] selection:text-black"
+            style={{ backgroundColor: '#0a0a0a' }}>
+
+            {/* Premium Navbar with Ferrari branding */}
             <PremiumNavbar
-                logo="1969 MUSTANG"
-                links={['Overview', 'Engineering', 'Performance']}
-                ctaText="Configure Now"
+                logo="FERRARI"
+                links={['Overview', 'Design', 'Performance']}
+                ctaText="Configure"
             />
 
-            <Scene3D />
-            <Overlay />
+            {/* Loading Overlay */}
+            {imagesLoaded < 20 && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center text-white"
+                    style={{ backgroundColor: '#0a0a0a' }}>
+                    <div className="text-center">
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            style={{
+                                fontFamily: "'Orbitron', sans-serif",
+                                fontSize: '1rem',
+                                letterSpacing: '0.3em',
+                                marginBottom: '2rem',
+                                color: '#FFD700'
+                            }}
+                        >
+                            INITIALIZING SF90 STRADALE
+                        </motion.div>
+                        <div className="w-64 h-px mx-auto overflow-hidden"
+                            style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}>
+                            <motion.div
+                                className="h-full"
+                                style={{
+                                    width: `${(imagesLoaded / FRAME_COUNT) * 100}%`,
+                                    background: 'linear-gradient(90deg, #FFD700, #D4AF37)'
+                                }}
+                            />
+                        </div>
+                        <div style={{
+                            fontFamily: "'Rajdhani', sans-serif",
+                            fontSize: '0.7rem',
+                            color: 'rgba(255,255,255,0.4)',
+                            marginTop: '1rem',
+                            letterSpacing: '0.15em'
+                        }}>
+                            {Math.round((imagesLoaded / FRAME_COUNT) * 100)}% LOADED
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* SCROLL SEQUENCE SECTION (600vh for smooth scrubbing) */}
+            <section
+                ref={containerRef}
+                className="relative"
+                style={{ height: '600vh' }}
+            >
+                {/* Sticky container for canvas + HUD */}
+                <div className="sticky top-0 h-screen w-full overflow-hidden">
+                    {/* Canvas Layer (z-0) - Sharpness enhanced via CSS filter */}
+                    <canvas
+                        ref={canvasRef}
+                        className={`absolute inset-0 transition-opacity duration-1000 ${imagesLoaded > 10 ? 'opacity-100' : 'opacity-0'}`}
+                        style={{
+                            zIndex: 0,
+                            filter: 'contrast(1.05) saturate(1.1)',
+                            imageRendering: 'crisp-edges'
+                        }}
+                    />
+
+                    {/* HUD Overlay Layer (z-10) */}
+                    <FerrariExperience scrollYProgress={scrollYProgress} />
+                </div>
+            </section>
 
             {/* POST-SEQUENCE CONTENT */}
             <section style={{
                 backgroundColor: '#050505',
                 padding: '8rem 4rem',
                 position: 'relative',
-                zIndex: 5
+                zIndex: 20
             }}>
                 <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
                     <h2 style={{
-                        fontFamily: "'Cinzel', serif",
-                        fontSize: '3rem',
-                        color: 'rgba(255,255,255,0.9)',
+                        fontFamily: "'Orbitron', sans-serif",
+                        fontSize: '2rem',
+                        color: '#FFD700',
                         textAlign: 'center',
-                        marginBottom: '4rem',
+                        marginBottom: '1rem',
+                        letterSpacing: '0.2em',
                         fontWeight: 500
                     }}>
-                        Engineering Excellence
+                        ENGINEERING EXCELLENCE
                     </h2>
+                    <p style={{
+                        fontFamily: "'Rajdhani', sans-serif",
+                        fontSize: '1rem',
+                        color: 'rgba(255,255,255,0.5)',
+                        textAlign: 'center',
+                        marginBottom: '4rem',
+                        letterSpacing: '0.1em'
+                    }}>
+                        WHERE PASSION MEETS PRECISION
+                    </p>
 
                     <div style={{
                         display: 'grid',
                         gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
                         gap: '2rem'
                     }}>
-                        {/* Engine */}
+                        {/* Hybrid Powertrain */}
                         <div style={{
-                            background: 'rgba(255,255,255,0.02)',
-                            border: '1px solid rgba(255,255,255,0.05)',
+                            background: 'rgba(255,215,0,0.02)',
+                            border: '1px solid rgba(255,215,0,0.1)',
                             borderRadius: '4px',
                             overflow: 'hidden'
                         }}>
@@ -87,29 +263,30 @@ const Cars = () => {
                             }} />
                             <div style={{ padding: '2rem' }}>
                                 <h3 style={{
-                                    fontFamily: "'Cinzel', serif",
-                                    fontSize: '1.5rem',
-                                    color: '#D4AF37',
-                                    marginBottom: '1rem'
+                                    fontFamily: "'Orbitron', sans-serif",
+                                    fontSize: '1.2rem',
+                                    color: '#FFD700',
+                                    marginBottom: '1rem',
+                                    letterSpacing: '0.1em'
                                 }}>
-                                    428 Cobra Jet V8
+                                    PHEV POWERTRAIN
                                 </h3>
                                 <p style={{
-                                    fontFamily: "'Manrope', sans-serif",
+                                    fontFamily: "'Rajdhani', sans-serif",
                                     fontSize: '1rem',
                                     color: 'rgba(255,255,255,0.6)',
                                     lineHeight: 1.8
                                 }}>
-                                    The heart of the beast. 335 horsepower of pure American muscle,
-                                    paired with a Ram Air induction system for maximum performance.
+                                    Twin-turbo V8 paired with three electric motors.
+                                    1,000 CV combined power. The future of Maranello.
                                 </p>
                             </div>
                         </div>
 
                         {/* Interior */}
                         <div style={{
-                            background: 'rgba(255,255,255,0.02)',
-                            border: '1px solid rgba(255,255,255,0.05)',
+                            background: 'rgba(255,215,0,0.02)',
+                            border: '1px solid rgba(255,215,0,0.1)',
                             borderRadius: '4px',
                             overflow: 'hidden'
                         }}>
@@ -121,29 +298,30 @@ const Cars = () => {
                             }} />
                             <div style={{ padding: '2rem' }}>
                                 <h3 style={{
-                                    fontFamily: "'Cinzel', serif",
-                                    fontSize: '1.5rem',
-                                    color: '#D4AF37',
-                                    marginBottom: '1rem'
+                                    fontFamily: "'Orbitron', sans-serif",
+                                    fontSize: '1.2rem',
+                                    color: '#FFD700',
+                                    marginBottom: '1rem',
+                                    letterSpacing: '0.1em'
                                 }}>
-                                    Driver-Focused Cockpit
+                                    DRIVER COCKPIT
                                 </h3>
                                 <p style={{
-                                    fontFamily: "'Manrope', sans-serif",
+                                    fontFamily: "'Rajdhani', sans-serif",
                                     fontSize: '1rem',
                                     color: 'rgba(255,255,255,0.6)',
                                     lineHeight: 1.8
                                 }}>
-                                    Premium leather seats, wood-grain steering wheel, and
-                                    classic instrumentation. Every control within reach.
+                                    Head-up display. Touch-sensitive steering wheel controls.
+                                    Every element designed for the driver.
                                 </p>
                             </div>
                         </div>
 
                         {/* Performance */}
                         <div style={{
-                            background: 'rgba(255,255,255,0.02)',
-                            border: '1px solid rgba(255,255,255,0.05)',
+                            background: 'rgba(255,215,0,0.02)',
+                            border: '1px solid rgba(255,215,0,0.1)',
                             borderRadius: '4px',
                             overflow: 'hidden'
                         }}>
@@ -155,21 +333,22 @@ const Cars = () => {
                             }} />
                             <div style={{ padding: '2rem' }}>
                                 <h3 style={{
-                                    fontFamily: "'Cinzel', serif",
-                                    fontSize: '1.5rem',
-                                    color: '#D4AF37',
-                                    marginBottom: '1rem'
+                                    fontFamily: "'Orbitron', sans-serif",
+                                    fontSize: '1.2rem',
+                                    color: '#FFD700',
+                                    marginBottom: '1rem',
+                                    letterSpacing: '0.1em'
                                 }}>
-                                    Racing Heritage
+                                    TRACK HERITAGE
                                 </h3>
                                 <p style={{
-                                    fontFamily: "'Manrope', sans-serif",
+                                    fontFamily: "'Rajdhani', sans-serif",
                                     fontSize: '1rem',
                                     color: 'rgba(255,255,255,0.6)',
                                     lineHeight: 1.8
                                 }}>
-                                    Born on the track, built for the street.
-                                    Competition-tuned suspension and braking systems.
+                                    Born from F1 technology. Fiorano lap record.
+                                    The fastest road car Ferrari has ever built.
                                 </p>
                             </div>
                         </div>
@@ -182,27 +361,25 @@ const Cars = () => {
                 backgroundColor: '#0A0A0C',
                 padding: '8rem 4rem',
                 position: 'relative',
-                zIndex: 5
+                zIndex: 20
             }}>
                 <div style={{ maxWidth: '1000px', margin: '0 auto', textAlign: 'center' }}>
                     <h2 style={{
-                        fontFamily: "'Cinzel', serif",
-                        fontSize: '2.5rem',
-                        color: 'rgba(255,255,255,0.9)',
-                        marginBottom: '2rem',
-                        fontWeight: 400
+                        fontFamily: "'Orbitron', sans-serif",
+                        fontSize: '1.5rem',
+                        color: '#FFD700',
+                        marginBottom: '1rem',
+                        letterSpacing: '0.2em'
                     }}>
-                        Performance Specifications
+                        PERFORMANCE DATA
                     </h2>
                     <p style={{
-                        fontFamily: "'Manrope', sans-serif",
-                        fontSize: '1.2rem',
-                        color: 'rgba(255,255,255,0.5)',
-                        lineHeight: 1.8,
+                        fontFamily: "'Rajdhani', sans-serif",
+                        fontSize: '1rem',
+                        color: 'rgba(255,255,255,0.4)',
                         marginBottom: '4rem'
                     }}>
-                        Raw power meets precision engineering. Every specification tuned for
-                        the ultimate driving experience.
+                        NUMBERS THAT DEFINE EXCELLENCE
                     </p>
 
                     <div style={{
@@ -211,40 +388,40 @@ const Cars = () => {
                         gap: '2rem'
                     }}>
                         {[
-                            { value: '335', unit: 'HP', label: 'Horsepower' },
-                            { value: '440', unit: 'LB-FT', label: 'Torque' },
-                            { value: '5.5', unit: 'SEC', label: '0-60 MPH' },
-                            { value: '428', unit: 'CI', label: 'Displacement' }
+                            { value: '1000', unit: 'CV', label: 'Combined Power' },
+                            { value: '2.5', unit: 'SEC', label: '0-100 km/h' },
+                            { value: '340', unit: 'KM/H', label: 'Top Speed' },
+                            { value: '25', unit: 'KM', label: 'Electric Range' }
                         ].map(spec => (
                             <div key={spec.label} style={{
                                 textAlign: 'center',
                                 padding: '2rem',
-                                background: 'rgba(255,255,255,0.02)',
-                                border: '1px solid rgba(212, 175, 55, 0.2)',
+                                background: 'rgba(255,215,0,0.02)',
+                                border: '1px solid rgba(255,215,0,0.15)',
                                 borderRadius: '4px'
                             }}>
                                 <div style={{
-                                    fontFamily: "'Cinzel', serif",
-                                    fontSize: '3rem',
-                                    color: '#D4AF37',
+                                    fontFamily: "'Orbitron', sans-serif",
+                                    fontSize: '2.5rem',
+                                    color: '#FFD700',
                                     fontWeight: 600,
                                     lineHeight: 1
                                 }}>
                                     {spec.value}
                                 </div>
                                 <div style={{
-                                    fontFamily: "'Manrope', sans-serif",
-                                    fontSize: '0.8rem',
-                                    color: 'rgba(255,255,255,0.5)',
+                                    fontFamily: "'Rajdhani', sans-serif",
+                                    fontSize: '0.7rem',
+                                    color: 'rgba(255,255,255,0.4)',
                                     letterSpacing: '0.1em',
                                     marginTop: '0.5rem'
                                 }}>
                                     {spec.unit}
                                 </div>
                                 <div style={{
-                                    fontFamily: "'Manrope', sans-serif",
-                                    fontSize: '0.9rem',
-                                    color: 'rgba(255,255,255,0.7)',
+                                    fontFamily: "'Rajdhani', sans-serif",
+                                    fontSize: '0.8rem',
+                                    color: 'rgba(255,255,255,0.6)',
                                     marginTop: '1rem',
                                     textTransform: 'uppercase',
                                     letterSpacing: '0.1em'
@@ -257,102 +434,40 @@ const Cars = () => {
                 </div>
             </section>
 
-            {/* Gallery Section */}
-            <section style={{
-                backgroundColor: '#050505',
-                padding: '8rem 4rem',
-                position: 'relative',
-                zIndex: 5
-            }}>
-                <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
-                    <h2 style={{
-                        fontFamily: "'Cinzel', serif",
-                        fontSize: '2.5rem',
-                        color: 'rgba(255,255,255,0.9)',
-                        textAlign: 'center',
-                        marginBottom: '4rem',
-                        fontWeight: 400
-                    }}>
-                        Gallery
-                    </h2>
-                    <div style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(4, 1fr)',
-                        gridTemplateRows: 'repeat(2, 250px)',
-                        gap: '1rem'
-                    }}>
-                        <div style={{
-                            gridColumn: 'span 2',
-                            gridRow: 'span 2',
-                            backgroundImage: 'url(https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80)',
-                            backgroundSize: 'cover',
-                            backgroundPosition: 'center',
-                            borderRadius: '4px'
-                        }} />
-                        <div style={{
-                            backgroundImage: 'url(https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=400&q=80)',
-                            backgroundSize: 'cover',
-                            backgroundPosition: 'center',
-                            borderRadius: '4px'
-                        }} />
-                        <div style={{
-                            backgroundImage: 'url(https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&q=80)',
-                            backgroundSize: 'cover',
-                            backgroundPosition: 'center',
-                            borderRadius: '4px'
-                        }} />
-                        <div style={{
-                            backgroundImage: 'url(https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?w=400&q=80)',
-                            backgroundSize: 'cover',
-                            backgroundPosition: 'center',
-                            borderRadius: '4px'
-                        }} />
-                        <div style={{
-                            backgroundImage: 'url(https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?w=400&q=80)',
-                            backgroundSize: 'cover',
-                            backgroundPosition: 'center',
-                            borderRadius: '4px'
-                        }} />
-                    </div>
-                </div>
-            </section>
-
             {/* Final CTA Section */}
             <section style={{
                 backgroundColor: '#0A0A0C',
                 padding: '10rem 4rem',
                 position: 'relative',
-                zIndex: 5,
-                textAlign: 'center',
-                backgroundImage: 'linear-gradient(rgba(5,5,5,0.85), rgba(5,5,5,0.85)), url(https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1200&q=80)',
-                backgroundSize: 'cover',
-                backgroundPosition: 'center'
+                zIndex: 20,
+                textAlign: 'center'
             }}>
                 <h2 style={{
-                    fontFamily: "'Cinzel', serif",
-                    fontSize: '3.5rem',
-                    color: 'rgba(255,255,255,0.9)',
-                    marginBottom: '1.5rem',
-                    fontWeight: 500
+                    fontFamily: "'Orbitron', sans-serif",
+                    fontSize: '2.5rem',
+                    color: '#FFFFFF',
+                    marginBottom: '1rem',
+                    letterSpacing: '0.1em'
                 }}>
-                    Own the Legend
+                    CONFIGURE YOUR SF90
                 </h2>
                 <p style={{
-                    fontFamily: "'Manrope', sans-serif",
-                    fontSize: '1.2rem',
-                    color: 'rgba(255,255,255,0.5)',
-                    marginBottom: '3rem'
+                    fontFamily: "'Rajdhani', sans-serif",
+                    fontSize: '1rem',
+                    color: 'rgba(255,255,255,0.4)',
+                    marginBottom: '3rem',
+                    letterSpacing: '0.1em'
                 }}>
-                    Configure your 1969 Mustang today.
+                    BEGIN YOUR JOURNEY TO MARANELLO
                 </p>
                 <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
                     <button style={{
                         padding: '1.2rem 3rem',
-                        background: '#D4AF37',
-                        color: '#050505',
+                        background: '#FFD700',
+                        color: '#0a0a0a',
                         border: 'none',
-                        fontFamily: "'Manrope', sans-serif",
-                        fontSize: '0.9rem',
+                        fontFamily: "'Orbitron', sans-serif",
+                        fontSize: '0.8rem',
                         textTransform: 'uppercase',
                         letterSpacing: '0.15em',
                         cursor: 'pointer',
@@ -363,16 +478,16 @@ const Cars = () => {
                     <button style={{
                         padding: '1.2rem 3rem',
                         background: 'transparent',
-                        color: 'rgba(255,255,255,0.9)',
-                        border: '1px solid rgba(212, 175, 55, 0.4)',
-                        fontFamily: "'Manrope', sans-serif",
-                        fontSize: '0.9rem',
+                        color: '#FFD700',
+                        border: '1px solid rgba(255,215,0,0.4)',
+                        fontFamily: "'Orbitron', sans-serif",
+                        fontSize: '0.8rem',
                         textTransform: 'uppercase',
                         letterSpacing: '0.15em',
                         cursor: 'pointer',
                         transition: 'all 0.3s'
                     }}>
-                        View Specifications
+                        Request Test Drive
                     </button>
                 </div>
             </section>
@@ -381,16 +496,16 @@ const Cars = () => {
             <footer style={{
                 backgroundColor: '#050505',
                 padding: '3rem 4rem',
-                borderTop: '1px solid rgba(255,255,255,0.05)',
+                borderTop: '1px solid rgba(255,215,0,0.1)',
                 textAlign: 'center'
             }}>
                 <p style={{
-                    fontFamily: "'Manrope', sans-serif",
-                    fontSize: '0.8rem',
-                    color: 'rgba(255,255,255,0.4)',
-                    letterSpacing: '0.1em'
+                    fontFamily: "'Rajdhani', sans-serif",
+                    fontSize: '0.75rem',
+                    color: 'rgba(255,255,255,0.3)',
+                    letterSpacing: '0.2em'
                 }}>
-                    &copy; {new Date().getFullYear()} 1969 MUSTANG. A Legend Reborn.
+                    © {new Date().getFullYear()} FERRARI S.P.A. • MARANELLO, ITALIA
                 </p>
             </footer>
         </div>

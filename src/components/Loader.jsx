@@ -14,7 +14,7 @@ const Loader = ({ onLoaded }) => {
       for (let i = 1; i <= TOTAL_FRAMES; i++) {
         const img = new Image();
         const frameIndex = i.toString().padStart(3, '0');
-        img.src = `/frames/ezgif-frame-${frameIndex}.jpg`;
+        img.src = `/frames/ezgif-frame-${frameIndex}.webp`;
         images.push(img);
 
         img.onload = () => {

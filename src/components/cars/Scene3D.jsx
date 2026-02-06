@@ -3,9 +3,9 @@ import { gsap, ScrollTrigger } from 'gsap/all';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const frameCount = 240;
+const frameCount = 203;
 const currentFrame = (index) =>
-    `/cars/sequence/ezgif-frame-${index.toString().padStart(3, '0')}.jpg`;
+    `/cars/sequence/ezgif-frame-${index.toString().padStart(3, '0')}.webp`;
 
 const Scene3D = () => {
     const canvasRef = useRef(null);

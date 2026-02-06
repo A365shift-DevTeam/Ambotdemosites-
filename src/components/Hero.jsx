@@ -24,7 +24,7 @@ const Hero = ({ preloadedImages }) => {
             for (let i = 1; i <= TOTAL_FRAMES; i++) {
                 const img = new Image();
                 const frameIndex = i.toString().padStart(3, '0');
-                img.src = `/frames/ezgif-frame-${frameIndex}.jpg`;
+                img.src = `/frames/ezgif-frame-${frameIndex}.webp`;
                 img.onerror = () => console.error(`Error loading frame ${i}`);
                 imgs.push(img);
             }

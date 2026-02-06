@@ -21,7 +21,7 @@ const FurnitureHero = () => {
             for (let i = 1; i <= TOTAL_FRAMES; i++) {
                 const img = new Image();
                 const frameIndex = i.toString().padStart(3, '0');
-                img.src = `/furniture/frames/ezgif-frame-${frameIndex}.jpg`;
+                img.src = `/furniture/frames/ezgif-frame-${frameIndex}.webp`;
 
                 const promise = new Promise((resolve) => {
                     img.onload = () => resolve(img);

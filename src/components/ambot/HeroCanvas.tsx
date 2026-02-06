@@ -40,7 +40,7 @@ export default function HeroCanvas({ onSequenceComplete }: HeroCanvasProps) {
             for (let i = 1; i <= FRAME_COUNT; i++) {
                 const img = new Image();
                 const num = i.toString().padStart(3, '0');
-                img.src = `/ambot/ezgif-frame-${num}.jpg`;
+                img.src = `/ambot/ezgif-frame-${num}.webp`;
 
                 const loadPromise = new Promise<void>((resolve) => {
                     img.onload = () => {

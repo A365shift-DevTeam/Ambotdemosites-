@@ -24,7 +24,7 @@ export default function ImageSequence() {
             for (let i = 1; i <= FRAME_COUNT; i++) {
                 const img = new Image()
                 const num = i.toString().padStart(3, '0')
-                img.src = `/ambot/ezgif-frame-${num}.jpg`
+                img.src = `/ambot/ezgif-frame-${num}.webp`
                 // No need for onload tracking if we aren't showing a loader
                 orderedImages[i - 1] = img
             }
