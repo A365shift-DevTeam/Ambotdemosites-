@@ -15,7 +15,7 @@ const Login = () => {
 
     // If already logged in, redirect to dashboard
     if (user) {
-        return <Navigate to="/ambot" replace />;
+        return <Navigate to="/jewelry" replace />;
     }
 
     const handleLogin = async (e) => {
@@ -25,7 +25,7 @@ const Login = () => {
 
         try {
             await signInWithEmailAndPassword(auth, email, password);
-            navigate('/ambot');
+            navigate('/jewelry');
         } catch (err) {
             if (err.code === 'auth/user-not-found') {
                 setError('No account found with this email.');
