@@ -45,7 +45,7 @@ const Furniture = () => {
         <div className="furniture-page min-h-screen selection:bg-[#6B8E78] selection:text-white">
             <main className="relative">
                 <PremiumNavbar
-                    logo="THE RESIDENCE"
+                    logo="Vrudhi"
                     links={['Overview', 'Interiors', 'Amenities']}
                     ctaText="Book a Visit"
                 />
