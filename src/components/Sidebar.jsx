@@ -5,12 +5,6 @@ import { Gem, Bot, Car, SprayCan as Spray, Cpu, Sofa, X } from 'lucide-react';
 const Sidebar = ({ isOpen, onClose }) => {
     const links = [
         { name: 'Ambot', path: '/ambot', icon: <Bot size={20} /> },
-        { name: 'Jewelry', path: '/jewelry', icon: <Gem size={20} /> },
-        
-        { name: 'Cars', path: '/cars', icon: <Car size={20} /> },
-        { name: 'Perfume', path: '/perfume', icon: <Spray size={20} /> },
-        { name: 'Technology', path: '/technology', icon: <Cpu size={20} /> },
-        { name: 'Vrudhi', path: '/furniture', icon: <Sofa size={20} /> },
     ];
 
     return (
